@@ -1,7 +1,7 @@
-# 26.4 Pre-Release 2 (Snapshot)
+# 26.4 Pre-Release 3 (Snapshot)
 | Series | Java Runtime | Java Version | Protocol Version | World Version | Resource Pack Version | Data Pack Version | Build Timestamp (UTC) |
 | -------------| -------------| -------------| -------------| -------------| -------------| -------------| -------------|
-| main| java-runtime-epsilon| 25| 1073742174| 5132| 104.0| 128.2| 27/11/2026 09:58:34|
+| main| java-runtime-epsilon| 25| 1073742175| 5133| 104.0| 128.2| 01/12/2026 12:59:26|
 ## Handshake (Serverbound)
 #### 0x00 - Client Intention (C ➔ S)
 | Index | Type Index | Name | Raw Type | Full Type |
