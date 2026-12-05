@@ -7,6 +7,9 @@ on:
   schedule:
     - cron: '0 0 * * *'
 
+permissions:
+  contents: write
+
 jobs:
   generate:
     name: "Generate Protocol Specification"
@@ -28,29 +31,30 @@ jobs:
 
       - name: Prepare execute directory
         run: |
-          mkdir -p generation/;
-          mkdir -p generation/result/;
-
-          cp -r pages/* generation/result/;
-          cp build/libs/protocol-generator.jar generation/generator.jar;
+          mkdir -p generation/result
+          cp -r pages/* generation/result/
+          cp build/libs/protocol-generator.jar generation/generator.jar
 
       - name: Run generator
+        working-directory: generation
         run: |
-          cd generation;
-          java --add-opens=java.base/java.lang.invoke=ALL-UNNAMED -Djoml.nounsafe=true -jar generator.jar --output-file=result/readme.md --version-file=version.txt;
+          java --add-opens=java.base/java.lang.invoke=ALL-UNNAMED \
+            -Djoml.nounsafe=true \
+            -jar generator.jar \
+            --output-file=result/readme.md \
+            --version-file=version.txt
 
       - name: Export processed version to env
-        run: |
-          cd generation;
-          echo "VERSION=$(cat version.txt)" >> $GITHUB_ENV;
+        working-directory: generation
+        run: echo "VERSION=$(cat version.txt)" >> "$GITHUB_ENV"
 
       - name: Push and Tag generated specification
-        uses: s0/git-publish-subdir-action@develop
-        env:
-          REPO: self
-          BRANCH: gh-pages
-          FOLDER: generation/result
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SKIP_EMPTY_COMMITS: true
-          MESSAGE: Update protocol for ${{ env.VERSION }}
-          TAG: ${{ env.VERSION }}
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          enable_jekyll: true
+          publish_branch: gh-pages
+          publish_dir: generation/result
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: ${{ env.VERSION }}
+          tag_message: Protocol specification for ${{ env.VERSION }}
+          full_commit_message: Update protocol for ${{ env.VERSION }}
