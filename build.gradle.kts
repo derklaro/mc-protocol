@@ -26,8 +26,8 @@ plugins {
   id("java")
   id("checkstyle")
   id("application")
-  id("com.gradleup.shadow") version "9.3.0"
-  id("com.diffplug.spotless") version "8.1.0"
+  id("com.gradleup.shadow") version "9.6.1"
+  id("com.diffplug.spotless") version "8.12.0"
 }
 
 group = "dev.derklaro"
@@ -41,16 +41,16 @@ dependencies {
   val markdown4j = "1.0"
   implementation("fun.mingshan:markdown4j:$markdown4j")
 
-  val guava = "33.5.0-jre"
+  val guava = "33.8.0-jre"
   implementation("com.google.guava:guava:$guava")
 
-  val slf4j = "2.0.17"
+  val slf4j = "2.0.20"
   implementation("org.slf4j:slf4j-api:$slf4j")
 
-  val logback = "1.5.22"
+  val logback = "1.6.8"
   runtimeOnly("ch.qos.logback:logback-classic:$logback")
 
-  val jackson = "3.0.3"
+  val jackson = "3.3.0"
   implementation("tools.jackson.core:jackson-databind:$jackson")
 
   val argparse4j = "0.9.0"
@@ -59,16 +59,16 @@ dependencies {
   val reflexion = "2.0.0"
   implementation("dev.derklaro.reflexion:reflexion-core:$reflexion")
 
-  val lombok = "1.18.42"
+  val lombok = "1.18.48"
   compileOnly("org.projectlombok:lombok:$lombok")
   annotationProcessor("org.projectlombok:lombok:$lombok")
 
-  val asm = "9.9.1"
+  val asm = "9.11.1"
   implementation("org.ow2.asm:asm:$asm")
   implementation("org.ow2.asm:asm-tree:$asm")
 
-  val jbAnnotations = "26.0.2-1"
-  implementation("org.jetbrains", "annotations", jbAnnotations)
+  val jbAnnotations = "26.1.0"
+  implementation("org.jetbrains:annotations:$jbAnnotations")
 }
 
 tasks.withType<JavaCompile>().configureEach {
@@ -80,7 +80,27 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.shadowJar {
+  includeEmptyDirs = false
+  failOnDuplicateEntries = true
   archiveFileName.set("protocol-generator.jar")
+
+  // include all service definitions and licenses
+  filesMatching(listOf("META-INF/services/**", "META-INF/LICENSE", "META-INF/LICENSE.txt", "META-INF/NOTICE")) {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+  }
+  mergeServiceFiles()
+  append("META-INF/LICENSE")
+  append("META-INF/LICENSE.txt")
+  append("META-INF/NOTICE")
+
+  // drop unnessacary metadata files
+  exclude(
+    "META-INF/maven/**",
+    "META-INF/proguard/**",
+    "META-INF/*.kotlin_module",
+    "META-INF/versions/**/OSGI-INF/**",
+    "META-INF/services/jakarta.servlet.ServletContainerInitializer"
+  )
 }
 
 spotless {
@@ -96,7 +116,7 @@ tasks.withType<Checkstyle> {
 }
 
 extensions.configure<CheckstyleExtension> {
-  toolVersion = "12.3.0"
+  toolVersion = "14.5.0"
 }
 
 application {

@@ -25,7 +25,7 @@ The final markdown file has 4 fields for each field of a packet:
 
 ### Running the generator
 
-To run the generator java version 17 (or newer) is required. You need to build the protocol generator from source using
+To run the generator java version 25 (or newer) is required. You need to build the protocol generator from source using
 gradle:
 
 * Windows: `gradlew.bat build`
