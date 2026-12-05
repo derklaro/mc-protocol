@@ -48,6 +48,14 @@ jobs:
         working-directory: generation
         run: echo "VERSION=$(cat version.txt)" >> "$GITHUB_ENV"
 
+      - name: Check version tag
+        id: version_tag
+        run: |
+          existing_tag=$(git ls-remote --tags origin "refs/tags/$VERSION")
+          if [[ -z "$existing_tag" ]]; then
+            echo "name=$VERSION" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Push and Tag generated specification
         uses: peaceiris/actions-gh-pages@v4
         with:
@@ -55,6 +63,6 @@ jobs:
           publish_branch: gh-pages
           publish_dir: generation/result
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          tag_name: ${{ env.VERSION }}
+          tag_name: ${{ steps.version_tag.outputs.name }}
           tag_message: Protocol specification for ${{ env.VERSION }}
           full_commit_message: Update protocol for ${{ env.VERSION }}
