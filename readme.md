@@ -1,7 +1,7 @@
-# 26.4 Release Candidate 2 (Snapshot)
+# 26.4 (Stable)
 | Series | Java Runtime | Java Version | Protocol Version | World Version | Resource Pack Version | Data Pack Version | Build Timestamp (UTC) |
 | -------------| -------------| -------------| -------------| -------------| -------------| -------------| -------------|
-| main| java-runtime-epsilon| 25| 1073742177| 5135| 104.0| 129.0| 07/12/2026 15:19:12|
+| main| java-runtime-epsilon| 25| 778| 5136| 104.0| 129.0| 08/12/2026 09:53:28|
 ## Handshake (Serverbound)
 #### 0x00 - Client Intention (C ➔ S)
 | Index | Type Index | Name | Raw Type | Full Type |
