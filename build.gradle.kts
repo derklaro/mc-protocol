@@ -50,7 +50,7 @@ dependencies {
   val logback = "1.6.8"
   runtimeOnly("ch.qos.logback:logback-classic:$logback")
 
-  val jackson = "3.3.0"
+  val jackson = "3.3.1"
   implementation("tools.jackson.core:jackson-databind:$jackson")
 
   val argparse4j = "0.9.0"
