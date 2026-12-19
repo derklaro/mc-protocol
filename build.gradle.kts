@@ -47,7 +47,7 @@ dependencies {
   val slf4j = "2.0.20"
   implementation("org.slf4j:slf4j-api:$slf4j")
 
-  val logback = "1.6.8"
+  val logback = "1.6.10"
   runtimeOnly("ch.qos.logback:logback-classic:$logback")
 
   val jackson = "3.3.0"
